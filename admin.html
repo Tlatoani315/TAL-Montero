@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración — Supervisión Escolar Sección 36</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="admin-body">
+
+<!-- ══════════════════════════════════════════════════
+     PANTALLA DE LOGIN
+══════════════════════════════════════════════════ -->
+<div id="login-container" class="admin-login-wrapper">
+  <div class="admin-login-card">
+    <img src="img/logo-snte.avif" alt="Logo SNTE" class="login-header-logo">
+    <h3>Panel de Administración</h3>
+    <p>Supervisión Escolar Sección 36 — Tecámac</p>
+
+    <div id="login-alert" class="alert alert-danger" style="display:none;"></div>
+
+    <form id="form-login">
+      <div class="form-group">
+        <label for="login-email">Correo Electrónico</label>
+        <input type="email" id="login-email" class="form-control" placeholder="admin@supervision36.mx" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="login-password">Contraseña</label>
+        <input type="password" id="login-password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn-primary btn-block" style="margin-top:4px;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+        Ingresar al Panel
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PANEL PRINCIPAL (oculto hasta login)
+══════════════════════════════════════════════════ -->
+<div id="admin-panel" class="dashboard-layout" style="display:none;">
+
+  <!-- Topbar móvil con hamburguesa -->
+  <div class="mobile-topbar" id="mobile-topbar">
+    <div class="mobile-topbar-brand">
+      <img src="img/logo-snte.avif" alt="Logo SNTE">
+      <span>Sección 36</span>
+    </div>
+    <button class="mobile-hamburger" id="mobile-hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Overlay para cerrar el drawer al tocar fuera -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="dashboard-sidebar" id="dashboard-sidebar">
+    <div class="sidebar-header">
+      <img src="img/logo-snte.avif" alt="Logo SNTE" class="sidebar-logo">
+      <div class="sidebar-branding">
+        <h3>Sección 36</h3>
+        <p>Región Tecámac</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li class="nav-section-title">Navegación</li>
+
+        <li class="active">
+          <a href="#db-inicio" onclick="mostrarTab('inicio')">
+            <span class="nav-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </span>
+            Resumen General
+          </a>
+        </li>
+        <li>
+          <a href="#db-documentos" onclick="mostrarTab('documentos')">
+            <span class="nav-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </span>
+            Documentos y Circulares
+          </a>
+        </li>
+        <li>
+          <a href="#db-avisos" onclick="mostrarTab('avisos')">
+            <span class="nav-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </span>
+            Banners y Avisos
+          </a>
+        </li>
+
+        <li class="nav-section-title">Accesos Rápidos</li>
+        <li>
+          <a href="index.html">
+            <span class="nav-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+            </span>
+            Ver Sitio Público
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">AD</div>
+        <div class="user-info">
+          <span class="user-name">Administrador</span>
+          <span class="user-role">Supervisión 36</span>
+        </div>
+      </div>
+      <button id="btn-logout" class="btn-logout-sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="15" height="15"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Cerrar Sesión
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── CONTENIDO PRINCIPAL ── -->
+  <div class="dashboard-main">
+
+    <!-- Topbar -->
+    <header class="dashboard-topbar">
+      <div class="topbar-path">
+        <span class="path-root">Dashboard</span>
+        <span class="path-sep">/</span>
+        <span id="current-tab-name" class="path-active">Resumen General</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-quick-create" onclick="mostrarTab('documentos'); iniciarNuevaDoc();">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="13" height="13"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Nueva Circular
+        </button>
+      </div>
+    </header>
+
+    <!-- Alerta global -->
+    <div id="alert-wrapper" style="padding: 0 36px;">
+      <div id="panel-alert" class="alert" style="display:none;margin-top:20px;"></div>
+    </div>
+
+    <div class="dashboard-content">
+
+      <!-- ═══════════════════════════════════
+           TAB: RESUMEN GENERAL
+      ═══════════════════════════════════ -->
+      <div id="tab-content-inicio" class="tab-content">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Circulares</span>
+              <div class="metric-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+            </div>
+            <div class="metric-value" id="metric-circulares">0</div>
+            <p class="metric-desc">Documentos PDF activos</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Formatos</span>
+              <div class="metric-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+              </div>
+            </div>
+            <div class="metric-value" id="metric-formatos">0</div>
+            <p class="metric-desc">Plantillas descargables</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Banners Activos</span>
+              <div class="metric-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              </div>
+            </div>
+            <div class="metric-value" id="metric-avisos-activos">0</div>
+            <p class="metric-desc">Avisos en carrusel</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Conexión</span>
+              <div class="metric-icon" style="background:rgba(16,185,129,0.1);color:var(--success);">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+            </div>
+            <div class="metric-value" style="font-size:1.6rem;color:var(--success);">En Línea</div>
+            <p class="metric-desc">Supabase conectado</p>
+          </div>
+        </div>
+
+        <div class="card-admin welcome-card" style="margin-top:4px;">
+          <h4>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20" style="color:var(--gold-dark)"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Bienvenido al Panel de Administración
+          </h4>
+          <p style="color:var(--muted);line-height:1.7;margin-bottom:20px;">
+            Desde aquí puedes gestionar de manera integral la información publicada en el sitio web. Usa la barra lateral para navegar entre la gestión de documentos y los banners rotativos.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="mostrarTab('documentos')">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="15" height="15"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Administrar Documentos
+            </button>
+            <button class="btn-secondary" onclick="mostrarTab('avisos')">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="15" height="15"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              Gestionar Banners
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════
+           TAB: DOCUMENTOS Y CIRCULARES
+      ═══════════════════════════════════ -->
+      <div id="tab-content-documentos" class="tab-content" style="display:none;">
+        <div class="admin-sections">
+
+          <!-- Formulario -->
+          <div class="card-admin" id="card-doc-form">
+            <div id="edit-doc-badge" class="badge-edicion" style="display:none;">Modo Edición</div>
+            <h4 id="form-doc-title">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18" style="color:var(--gold-dark)"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              Subir Nueva Circular o Formato
+            </h4>
+            <form id="form-documento">
+              <input type="hidden" id="edit-doc-id">
+              <div class="form-group">
+                <label for="doc-titulo">Título del Recurso</label>
+                <input type="text" id="doc-titulo" class="form-control" placeholder="Ej. Formato de Preinscripción 2026" required>
+              </div>
+              <div class="form-group">
+                <label for="doc-tipo">Clasificación / Tipo</label>
+                <select id="doc-tipo" class="form-control" required>
+                  <option value="circular">Circular Informativa (.PDF)</option>
+                  <option value="formato">Formato Oficial (.XLSX, .DOCX)</option>
+                </select>
+              </div>
+              <div class="form-group" id="grp-doc-imagen">
+                <label for="doc-imagen" id="lbl-doc-imagen">Imagen de Portada de la Circular</label>
+                <input type="file" id="doc-imagen" class="form-control" accept="image/*">
+                <small>Requerido para circulares. Formato cuadrado recomendado. (.png, .jpg, .webp)</small>
+              </div>
+              <div class="form-group">
+                <label for="doc-file" id="lbl-doc-file">Seleccionar Archivo</label>
+                <input type="file" id="doc-file" class="form-control" accept=".pdf,.xlsx,.docx">
+                <small>Formatos: .pdf, .xlsx, .docx (Máx. 10MB)</small>
+              </div>
+              <button type="submit" id="btn-subir-doc" class="btn-primary btn-block">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="15" height="15"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                Subir y Registrar
+              </button>
+              <button type="button" id="btn-cancel-edit-doc" class="btn-cancelar-edicion" style="display:none;">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                Cancelar Edición
+              </button>
+            </form>
+          </div>
+
+          <!-- Tabla -->
+          <div class="card-admin" style="max-height:640px;overflow-y:auto;">
+            <h4>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18" style="color:var(--blue)"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+              Documentos Cargados
+            </h4>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Portada</th>
+                    <th>Título</th>
+                    <th>Tipo</th>
+                    <th style="text-align:center;width:170px;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-table-docs">
+                  <tr><td colspan="4" style="text-align:center;color:var(--subtle);padding:30px;">Cargando...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════
+           TAB: BANNERS Y AVISOS
+      ═══════════════════════════════════ -->
+      <div id="tab-content-avisos" class="tab-content" style="display:none;">
+        <div class="admin-sections">
+
+          <!-- Formulario -->
+          <div class="card-admin" id="card-conv-form">
+            <div id="edit-conv-badge" class="badge-edicion" style="display:none;">Modo Edición</div>
+            <h4 id="form-conv-title">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18" style="color:var(--gold-dark)"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              Publicar Nuevo Aviso (Banner)
+            </h4>
+            <form id="form-convocatoria">
+              <input type="hidden" id="edit-conv-id">
+              <div class="form-group">
+                <label for="conv-titulo">Título Identificador del Banner</label>
+                <input type="text" id="conv-titulo" class="form-control" placeholder="Ej. Banner Calendario Escolar 2026" required>
+              </div>
+              <div class="form-group">
+                <label for="conv-descripcion">Enlace al hacer clic (Opcional)</label>
+                <input type="text" id="conv-descripcion" class="form-control" placeholder="https://sitio.com/documento.pdf">
+              </div>
+              <div class="form-group">
+                <label for="conv-file" id="lbl-conv-file">Seleccionar Imagen de Banner</label>
+                <input type="file" id="conv-file" class="form-control" accept="image/*">
+                <small>Recomendado: .png, .jpg, .webp — Relación ancha (16:9 o similar)</small>
+              </div>
+              <button type="submit" id="btn-subir-conv" class="btn-primary btn-block">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="15" height="15"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                Publicar Banner
+              </button>
+              <button type="button" id="btn-cancel-edit-conv" class="btn-cancelar-edicion" style="display:none;">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                Cancelar Edición
+              </button>
+            </form>
+          </div>
+
+          <!-- Tabla -->
+          <div class="card-admin" style="max-height:640px;overflow-y:auto;">
+            <h4>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18" style="color:var(--blue)"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+              Avisos y Banners Registrados
+            </h4>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Miniatura</th>
+                    <th>Identificador</th>
+                    <th style="text-align:center;">Activo</th>
+                    <th style="text-align:center;width:170px;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-table-convs">
+                  <tr><td colspan="4" style="text-align:center;color:var(--subtle);padding:30px;">Cargando...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dashboard-content -->
+  </div><!-- /dashboard-main -->
+</div><!-- /admin-panel -->
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervisión Escolar Sección 36 — Región Tecámac</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     CABECERA
+══════════════════════════════════════════════════ -->
+<header>
+  <div class="header-container header-flex">
+    <img src="img/logo-snte.avif" alt="Logo SNTE" class="header-logo">
+    <div class="header-titles">
+      <h1>Sección 36 Región Tecámac SNTE</h1>
+      <h2>Supervisión Escolar</h2>
+    </div>
+    <img src="img/snte-lema.avif" alt="Lema SNTE" class="header-lema">
+  </div>
+  <div class="header-bar"></div>
+</header>
+
+<!-- ══════════════════════════════════════════════════
+     NAVEGACIÓN
+══════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-container">
+    <span class="nav-brand">Sección 36</span>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul id="nav-menu">
+      <li class="active"><a href="#inicio">Inicio</a></li>
+      <li><a href="#avisos">Avisos</a></li>
+      <li><a href="#circulares">Circulares</a></li>
+      <li><a href="#formatos">Formatos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="admin.html" class="nav-acceder">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="13" height="13"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+        Acceder
+      </a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+     HERO + CARRUSEL DE AVISOS
+══════════════════════════════════════════════════ -->
+<section class="hero-seccion">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Portal Digital Oficial
+    </div>
+    <h2 class="hero-welcome">Sitio de Consulta y Recursos Digitales</h2>
+    <p class="hero-subtitle">Supervisión Escolar Sección 36 — Tecámac, Estado de México</p>
+  </div>
+
+  <!-- Carrusel de Avisos -->
+  <div id="avisos" class="carrusel-wrapper-hero">
+    <div id="loading-avisos" class="spinner-container">
+      <div class="spinner"></div>
+      Cargando avisos oficiales...
+    </div>
+    <div class="carrusel-container" id="carrusel-wrapper" style="display:none;">
+      <div id="carrusel-slides" class="carrusel-slides"></div>
+      <button class="carrusel-prev" id="carrusel-prev-btn">&#10094;</button>
+      <button class="carrusel-next" id="carrusel-next-btn">&#10095;</button>
+      <div id="carrusel-dots" class="carrusel-dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     CONTENIDO PRINCIPAL
+══════════════════════════════════════════════════ -->
+<main class="contenedor-principal">
+
+  <!-- ── Inicio: Split Layout ── -->
+  <section id="inicio" class="seccion-inicio-split">
+    <div class="inicio-texto-col">
+      <h3>Modernización y Gestión Educativa</h3>
+      <p class="inicio-destacado">Impulsando la vanguardia tecnológica en la educación media superior de la región Tecámac.</p>
+      <p>En la Supervisión Escolar Sección 36 de la Región Tecámac (SNTE) promovemos la integración activa de herramientas tecnológicas, canales digitales y repositorios que optimizan los procesos administrativos de nuestras escuelas adscritas.</p>
+      <p>Nuestra meta es facilitar la jornada diaria de directivos, docentes y personal de apoyo, garantizando la inmediatez en el acceso a circulares, formatos oficiales y convocatorias vigentes.</p>
+    </div>
+
+    <div class="inicio-cards-col">
+      <!-- Misión -->
+      <div class="info-card-premium">
+        <div class="info-card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24" style="color:var(--primary-light)">
+            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+          </svg>
+        </div>
+        <div class="info-card-content">
+          <h4>Misión</h4>
+          <p>Coordinación técnico-pedagógica y administrativa eficiente para elevar la calidad de la enseñanza y apoyar a directivos y docentes de Tecámac.</p>
+        </div>
+      </div>
+      <!-- Visión -->
+      <div class="info-card-premium">
+        <div class="info-card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24" style="color:var(--primary-light)">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+        </div>
+        <div class="info-card-content">
+          <h4>Visión</h4>
+          <p>Consolidarse como una supervisión moderna y vanguardista mediante la innovación tecnológica y canales de comunicación eficaces.</p>
+        </div>
+      </div>
+      <!-- Valores -->
+      <div class="info-card-premium">
+        <div class="info-card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24" style="color:var(--primary-light)">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <div class="info-card-content">
+          <h4>Valores</h4>
+          <p><strong>Responsabilidad</strong>, <strong>Honestidad</strong>, <strong>Innovación</strong> y <strong>Colaboración</strong> como pilares del servicio educativo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Circulares ── -->
+  <section id="circulares" class="seccion-productos">
+    <h3>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24" style="color:var(--gold);flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      Circulares Informativas y Lineamientos
+    </h3>
+    <div id="loading-circulares" class="spinner-container">
+      <div class="spinner"></div>
+      Cargando circulares informativas...
+    </div>
+    <div id="grid-circulares" class="grid-circulares-center" style="display:none;"></div>
+    <div id="no-circulares" style="display:none;text-align:center;color:var(--text-muted);padding:30px 20px;font-size:0.95rem;">
+      No hay circulares disponibles en este momento.
+    </div>
+  </section>
+
+  <!-- ── Formatos ── -->
+  <section id="formatos" class="seccion-productos">
+    <h3>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="24" height="24" style="color:var(--gold);flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+      Formatos Oficiales de Mayor Demanda
+    </h3>
+    <div id="loading-formatos" class="spinner-container">
+      <div class="spinner"></div>
+      Cargando formatos oficiales...
+    </div>
+    <div id="grid-formatos" class="grid-tarjetas" style="display:none;"></div>
+    <div id="no-formatos" style="display:none;text-align:center;color:var(--text-muted);padding:30px 20px;font-size:0.95rem;">
+      No hay formatos disponibles en este momento.
+    </div>
+  </section>
+
+  <!-- ── Contacto ── -->
+  <section id="contacto" class="seccion-contacto">
+    <div class="contacto-header">
+      <span class="contacto-pill">Atención Ciudadana y Docente</span>
+      <h3>Contacto y Reportes</h3>
+      <p>¿Tienes alguna duda, queja o reporte sobre los servicios de la supervisión? Envíanos tu mensaje y nos pondremos en contacto contigo a la brevedad.</p>
+    </div>
+
+    <div class="contacto-grid">
+      <!-- Info de la oficina -->
+      <div class="contacto-info-card">
+        <h4>Datos de la Oficina</h4>
+        <div class="info-item-contacto">
+          <div class="info-icon-contacto">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div class="info-text-contacto">
+            <h5>Dirección</h5>
+            <p>Calle José Revueltas s/n, entre Sor Juana y Agricultura, Col. San Cristóbal Centro, Ecatepec, Estado de México, C.P. 55000</p>
+          </div>
+        </div>
+        <div class="info-item-contacto">
+          <div class="info-icon-contacto">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="info-text-contacto">
+            <h5>Horario de Atención</h5>
+            <p>Lunes a Viernes, 9:00 — 16:00 hrs.</p>
+          </div>
+        </div>
+        <div class="info-item-contacto">
+          <div class="info-icon-contacto">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <div class="info-text-contacto">
+            <h5>Dependencia</h5>
+            <p>Supervisión Escolar Educación Media Superior</p>
+          </div>
+        </div>
+        <div class="contacto-privacidad-box">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16" style="flex-shrink:0;margin-top:2px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <p>Tu información personal está protegida y solo será utilizada para dar seguimiento a tu reporte o consulta.</p>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="contacto-form-card">
+        <form name="contacto" method="POST" data-netlify="true" id="form-contacto">
+          <input type="hidden" name="form-name" value="contacto">
+          <div class="form-row-contacto">
+            <div class="form-group-contacto">
+              <label for="form-nombre">Nombre Completo *</label>
+              <input type="text" name="nombre" id="form-nombre" class="form-control-contacto" placeholder="Ej. Juan Pérez García" required>
+            </div>
+            <div class="form-group-contacto">
+              <label for="form-email">Correo Electrónico *</label>
+              <input type="email" name="email" id="form-email" class="form-control-contacto" placeholder="tu@correo.com" required>
+            </div>
+          </div>
+          <div class="form-group-contacto">
+            <label for="form-asunto">Asunto</label>
+            <select name="asunto" id="form-asunto" class="form-control-contacto" required>
+              <option value="" disabled selected>Selecciona el motivo de tu consulta</option>
+              <option value="Consulta General">Duda o Consulta General</option>
+              <option value="Tramite Administrativo">Trámite Administrativo</option>
+              <option value="Soporte Tecnico">Soporte Técnico o Repositorio</option>
+              <option value="Reporte">Reporte de Incidencia</option>
+              <option value="Otro">Otro Asunto</option>
+            </select>
+          </div>
+          <div class="form-group-contacto">
+            <label for="form-mensaje">Mensaje *</label>
+            <textarea name="mensaje" id="form-mensaje" class="form-control-contacto" rows="5" maxlength="500" placeholder="Describe tu consulta o reporte con el mayor detalle posible..." required></textarea>
+          </div>
+          <div class="form-counter-contacto" id="mensaje-counter">0 / 500 caracteres</div>
+          <button type="submit" class="btn-enviar-contacto">
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16" style="transform:rotate(-45deg);display:inline-block;vertical-align:middle;margin-right:6px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              Enviar Mensaje
+            </span>
+          </button>
+        </form>
+        <div id="contacto-alert-success" class="alert-contacto alert-contacto-success" style="display:none;margin-top:18px;">
+          ¡Mensaje enviado con éxito! Nos pondremos en contacto a la brevedad.
+        </div>
+        <div id="contacto-alert-error" class="alert-contacto alert-contacto-error" style="display:none;margin-top:18px;">
+          Hubo un problema al enviar tu mensaje. Inténtalo de nuevo.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════
+     PIE DE PÁGINA
+══════════════════════════════════════════════════ -->
+<footer>
+  <div class="contacto-pie">
+    <p><strong>Supervisión Escolar Sección 36 — Región Tecámac</strong></p>
+    <p>Teléfonos: 51 16 71 12 &nbsp;|&nbsp; 51 16 74 44</p>
+    <p>Email: <a href="mailto:contactoseccion36@snte.org.mx">contactoseccion36@snte.org.mx</a></p>
+    <p class="pie-copyright">&copy; 2026. Desarrollado por Christian Manuel Montero Martínez — Área de Informática del CBT No. 2 Lic. Carlos Pichardo.</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
