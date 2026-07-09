@@ -11,6 +11,16 @@
 </head>
 <body>
 
+<!-- Formulario oculto para que Netlify lo detecte en el build -->
+<form name="contacto" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="contacto">
+  <input name="bot-field">
+  <input type="text" name="nombre">
+  <input type="email" name="email">
+  <select name="asunto"></select>
+  <textarea name="mensaje"></textarea>
+</form>
+
 <!-- ══════════════════════════════════════════════════
      CABECERA
 ══════════════════════════════════════════════════ -->
@@ -213,8 +223,9 @@
 
       <!-- Formulario -->
       <div class="contacto-form-card">
-        <form name="contacto" method="POST" data-netlify="true" id="form-contacto">
+        <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form-contacto">
           <input type="hidden" name="form-name" value="contacto">
+          <p hidden><label>No llenes esto: <input name="bot-field"></label></p>
           <div class="form-row-contacto">
             <div class="form-group-contacto">
               <label for="form-nombre">Nombre Completo *</label>
